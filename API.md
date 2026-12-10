@@ -14,6 +14,7 @@ See [[Authentication]] for details.
 | `GET` | `/api/me` | Current user |
 | `POST` | `/api/logout` | Clear session |
 | `GET` | `/api/auth/steam` | Begin Steam OpenID |
+| `GET` | `/api/auth/steam?link=true` | Link Steam (authenticated) |
 | `GET` | `/api/auth/steam/callback` | OpenID callback |
 | `POST` | `/api/auth/steam/exchange` | One-time code → cookie |
 | `*` | `/api/register/*` | Registration + email verification |
@@ -81,6 +82,9 @@ Owner-scoped or admin where noted:
 | `/api/users` | Users |
 | `/api/games` | Games catalog |
 | `/api/achievements` | Achievements catalog |
+| `GET /api/achievements/{id}/details` | Authenticated, user-scoped achievement details (SPA modal) |
 | `/api/users-games` | User ↔ game links |
 | `/api/users-achievements` | User ↔ achievement unlocks |
 | `/api/goal-achievements` | Goal ↔ achievement links |
+
+Manual library / achievement sync endpoints are rate-limited outside Development — see [[Security]].

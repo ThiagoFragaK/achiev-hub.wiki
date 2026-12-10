@@ -9,10 +9,26 @@
 
 ## Rate limits
 
-Typical limits (see code / threat model for current values):
+ASP.NET rate limits (typical):
 
-- Auth endpoints: tighter (e.g. ~20/min)
-- Steam endpoints: higher (e.g. ~60/min)
+- Auth endpoints: **20/min**
+- Steam endpoints: **60/min**
+
+App-level **manual sync** limits (skipped in Development):
+
+- Library sync: **10/day**, **30 minutes** between manual syncs
+- Per-game achievement sync cooldown: **60 minutes**
+
+## Security headers
+
+`SecurityHeadersMiddleware` sets:
+
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `X-Frame-Options: DENY`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- `Cache-Control: no-store` on `/api` (and on authenticated non-API responses)
+- **CSP only outside Development** (`style-src 'self' 'unsafe-inline'`; Steam image hosts `media.steampowered.com`, `shared.akamai.steamstatic.com`)
 
 ## Production checklist
 

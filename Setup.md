@@ -35,7 +35,9 @@
    # dotnet user-secrets set "Jwt:Key" "a-long-random-secret-at-least-32-bytes"
    ```
 
-   Docker Compose reads `STEAM_API_KEY` / `Jwt__Key` from the environment (see `.env.example`). After rotating keys, regenerate the Steam Web API key and replace `Jwt__Key` with a new 32+ byte secret, then redeploy the API **and** the `steam-sync` worker so all instances share the new values.
+   Docker Compose reads `STEAM_API_KEY` / `Jwt__Key` from the environment (see `.env.example`). Optional: `RabbitMQ__HeartbeatSeconds` (default `120` in appsettings). Postmark/ZeroBounce are listed in `.env.example` but are not injected by Compose unless you wire them — see [[Configuration]].
+
+   After rotating keys, regenerate the Steam Web API key and replace `Jwt__Key` with a new 32+ byte secret, then redeploy the API **and** the `steam-sync` worker so all instances share the new values. OpenID `PublicOrigin` is empty in tracked appsettings (request host); Docker dev overlay uses `https://localhost:8080` — see [[Authentication]].
 
 ## Run
 

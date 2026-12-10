@@ -48,4 +48,4 @@ Full queue and job reference: [steam-sync wiki — Queues and Jobs](https://gith
 3. Apply EF migrations / Development seed
 4. Serve API + SPA fallback (`/index.html`)
 
-A hosted `AuthDataPurgeWorker` also runs inside the API process.
+A hosted `AuthDataPurgeWorker` also runs inside the API process: **2 minute** startup delay, then every **6 hours**. It purges expired/consumed `AuthOneTimeToken` rows and stale `EmailVerification` / `PasswordReset` rows.

@@ -16,15 +16,17 @@ Protected APIs require a valid cookie (or `Authorization: Bearer` when present).
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/api/auth/steam` | Begin Steam OpenID |
+| `GET` | `/api/auth/steam?link=true` | Link Steam to an existing session (requires login) |
 | `GET` | `/api/auth/steam/callback` | Steam return URL |
 | `POST` | `/api/auth/steam/exchange` | Exchange one-time code → sets auth cookie |
 
 OpenID callback URLs are derived from `SteamOpenId:PublicOrigin` when set, otherwise from the incoming request host (forwarded headers enabled for proxies).
 
-- Development default `PublicOrigin`: `https://localhost:7254`
+- Tracked `appsettings*.json` leave `PublicOrigin` empty; local HTTPS profile typically resolves to `https://localhost:7254` via the request host
+- Docker Compose dev overlay sets `SteamOpenId__PublicOrigin=https://localhost:8080`
 - Production: set `SteamOpenId__PublicOrigin` to your public HTTPS origin if the request host is unreliable
 
-Frontend success / error paths are configured under `SteamOpenId` (`FrontendSuccessPath`, `FrontendErrorPath`).
+During OpenID, the API sets an HttpOnly state cookie `achiev_hub_oid_state` (~10 minutes). Frontend success / error paths are configured under `SteamOpenId` (`FrontendSuccessPath`, `FrontendErrorPath`).
 
 ## Password session
 
